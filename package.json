@@ -1,0 +1,26 @@
+{
+  "name": "ecoreward-website",
+  "version": "1.0.0",
+  "description": "EcoReward - From Waste to Worth. Environmental waste management platform.",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "deploy": "echo 'See DEPLOYMENT.md for deployment instructions'",
+    "test": "echo 'Add test script here'"
+  },
+  "keywords": [
+    "environment",
+    "waste-management",
+    "recycling",
+    "eco-friendly",
+    "sustainability"
+  ],
+  "author": "EcoReward Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ecoreward-website"
+  },
+  "homepage": "https://yourusername.github.io/ecoreward-website"
+}

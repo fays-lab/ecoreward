@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16834b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EcoReward">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>EcoReward — From Waste to Worth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="Beranda">
+        <span class="brand-mark">🌿</span>
+        <span><strong>EcoReward</strong><small>From Waste to Worth</small></span>
+      </a>
+      <div class="sidebar-scroll">
+        <p class="menu-label">WORKSPACE</p>
+        <nav id="mainNav">
+          <a class="nav-link active" href="#" data-page="Beranda"><span>⌂</span>Beranda</a>
+          <a class="nav-link" href="#" data-page="EcoBin"><span>♻</span>EcoBin Pintar</a>
+          <a class="nav-link" href="#" data-page="EcoScan"><span>⌕</span>EcoScan</a>
+          <a class="nav-link" href="#" data-page="EcoInsight"><span>✦</span>EcoInsight</a>
+          <a class="nav-link" href="#" data-page="EcoImpact"><span>🌍</span>EcoImpact</a>
+          <a class="nav-link" href="#" data-page="EcoPoint"><span>◈</span>EcoPoint</a>
+          <a class="nav-link" href="#" data-page="EcoRank"><span>♛</span>EcoRank</a>
+          <a class="nav-link" href="#" data-page="EcoGift"><span>✧</span>EcoGift</a>
+          <a class="nav-link" href="#" data-page="EcoAward"><span>🏅</span>EcoAward</a>
+        </nav>
+        <p class="menu-label">ECOSYSTEM</p>
+        <nav>
+          <a class="nav-link" href="#" data-page="EcoMarket"><span>▦</span>EcoMarket</a>
+          <a class="nav-link" href="#" data-page="EcoDemand"><span>⇄</span>EcoDemand</a>
+          <a class="nav-link" href="#" data-page="EcoMap"><span>⌖</span>EcoMap</a>
+          <a class="nav-link" href="#" data-page="EcoCare"><span>⚙</span>EcoCare</a>
+          <a class="nav-link" href="#" data-page="EcoSocial"><span>♧</span>EcoSocial</a>
+          <a class="nav-link" href="#" data-page="EcoEvent"><span>▣</span>EcoEvent</a>
+          <a class="nav-link" href="#" data-page="EcoNews"><span>▤</span>EcoNews</a>
+        </nav>
+        <p class="menu-label">ORGANISASI</p>
+        <nav>
+          <a class="nav-link" href="#" data-page="EcoPartner"><span>◇</span>EcoPartner</a>
+          <a class="nav-link" href="#" data-page="EcoSchool"><span>⌂</span>EcoSchool</a>
+          <a class="nav-link" href="#" data-page="EcoInfluencer"><span>✦</span>EcoInfluencer</a>
+          <a class="nav-link" href="#" data-page="EcoCommunity"><span>◉</span>EcoCommunity</a>
+        </nav>
+        <p class="menu-label">AKUN</p>
+        <nav>
+          <a class="nav-link" href="#" data-page="Profil"><span>◉</span>Profil Saya</a>
+          <a class="nav-link" href="#" data-page="Pengaturan"><span>⚙</span>Pengaturan</a>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">EW</div><div><strong id="sideName">Eco Warrior</strong><small id="sideRole">Pengguna</small></div><span class="online-dot"></span></div>
+        <div class="sidebar-foot">EcoReward Prototype <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Beranda</strong></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> ECOREWARD</span>
+          <button class="btn btn-soft auth-open-btn" id="authOpenBtn" type="button">Masuk / Daftar</button>
+          <button class="language-btn" id="languageToggle" type="button" title="Switch language">EN</button>
+          <button class="icon-btn" id="themeToggle" title="Ubah tema">◐</button>
+          <button class="profile-chip" data-page="Profil"><span class="avatar small">EW</span><span id="topName">Eco Warrior</span><span>⌄</span></button>
+        </div>
+      </header>
+      <section class="page-wrap" id="pageContent" aria-live="polite"></section>
+      <footer class="footer"><span>© 2026–2027 EcoReward</span><span>From Waste to Worth, From Community to Global Movement.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

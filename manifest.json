@@ -1,0 +1,51 @@
+{
+  "name": "EcoReward — From Waste to Worth",
+  "short_name": "EcoReward",
+  "description": "EcoReward menghubungkan pemilahan sampah, pencatatan kontribusi, komunitas, dan mitra pemanfaatan material dalam satu ekosistem.",
+  "id": "/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f8f6",
+  "theme_color": "#16834b",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["environment", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catat Setoran",
+      "short_name": "Setoran",
+      "description": "Buka EcoBin untuk mencatat setoran sampah",
+      "url": "./index.html#EcoBin",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Komunitas",
+      "short_name": "Komunitas",
+      "description": "Buka EcoCommunity",
+      "url": "./index.html#EcoCommunity",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
