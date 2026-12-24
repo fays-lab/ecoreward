@@ -1,74 +1,50 @@
-/* EcoReward Service Worker — PWA offline shell.
-   Network-first for Supabase/API; cache-first for local static assets. */
-const CACHE = "ecoreward-v2";
-const CORE = [
+const CACHE = "ecoreward-v3";
+const SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
-  "./supabase.js",
   "./config.js",
+  "./supabase.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
-const isApi = (url) =>
-  url.hostname.endsWith("supabase.co") ||
-  url.hostname.endsWith("googleapis.com") ||
-  url.hostname.endsWith("gstatic.com");
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())
-  );
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener("activate", (e) => {
+self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", (e) => {
-  const { request } = e;
-  if (request.method !== "GET") return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) {
-    // Cross-origin (Supabase, fonts): network only, never cache API data
-    if (isApi(url)) return;
+self.addEventListener("fetch", e => {
+  const url = new URL(e.request.url);
+  // Never cache the service worker itself, API calls, or non-GET requests
+  if (e.request.method !== "GET" || url.pathname.endsWith("sw.js") || url.hostname.includes("supabase")) return;
+
+  // Static app files: cache-first (fast, works offline)
+  if (url.origin === self.location.origin && !url.pathname.includes("/api/")) {
     e.respondWith(
-      caches.match(request).then((hit) =>
-        hit || fetch(request).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(request, copy));
+      caches.match(e.request).then(hit => {
+        const fetchPromise = fetch(e.request).then(res => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE).then(c => c.put(e.request, clone));
+          }
           return res;
-        }).catch(() => hit)
-      )
-    );
-    return;
-  }
-  // Same-origin: stale-while-revalidate for pages, cache-first for assets
-  if (request.mode === "navigate" || request.headers.get("accept")?.includes("text/html")) {
-    e.respondWith(
-      fetch(request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(request, copy));
-        return res;
-      }).catch(() => caches.match(request).then((hit) => hit || caches.match("./index.html")))
-    );
-    return;
-  }
-  e.respondWith(
-    caches.match(request).then((hit) =>
-      hit || fetch(request).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(request, copy));
-        }
-        return res;
+        }).catch(() => hit);
+        return hit || fetchPromise;
       })
-    )
-  );
+    );
+    return;
+  }
+
+  // Everything else (Supabase, fonts, external): network-only
+  e.respondWith(fetch(e.request));
 });
